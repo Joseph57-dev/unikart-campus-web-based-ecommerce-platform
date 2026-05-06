@@ -1,8 +1,8 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background: #080b14;
-  color: #f5f7ff;
+  background: #f8f9fa;
+  color: #2c3e50;
   line-height: 1.6;
 }
 
@@ -16,7 +16,7 @@ html, body, #root {
 
 body {
   margin: 0;
-  background: radial-gradient(circle at top, rgba(14, 28, 74, 0.95), #080b14 60%);
+  background: linear-gradient(to bottom, #ffffff, #f8f9fa);
 }
 a {
   color: inherit;

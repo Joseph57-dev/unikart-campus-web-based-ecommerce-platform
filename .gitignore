@@ -70,3 +70,13 @@ Thumbs.db
 # Temporary files
 tmp/
 temp/
+# Lambda build artifacts
+backend/function.zip
+backend/*.zip
+backend/lambda_build/
+backend/lambda_package/
+
+# Python cache
+__pycache__/
+*.py[cod]
+

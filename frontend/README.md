@@ -1,172 +1,113 @@
-# Unikart Campus Online Store
+﻿# Unikart Frontend
 
-A comprehensive React-based e-commerce platform designed for university campuses, featuring role-based dashboards for students, vendors, deans, and administrators.
+React + Vite + TypeScript frontend for the Unikart campus marketplace.
 
-## Features
+## Live application
 
-### 🛒 Customer Features (Students)
-- Browse products by category (Food, Fashion, Electronics, etc.)
-- Add items to cart and manage quantities
-- Secure checkout with order confirmation
-- Order history and tracking
-- Responsive mobile-friendly interface
-
-### 🏪 Vendor Features
-- Product inventory management
-- Stock level updates
-- Order fulfillment tracking
-- Sales analytics and reporting
-- Real-time order notifications
-
-### 📊 Dean Dashboard
-- Campus-wide sales performance reports
-- Student shopping trend analysis
-- Category-wise revenue breakdown
-- Top-performing products insights
-- Student engagement metrics
-
-### ⚙️ Admin Features
-- System health monitoring
-- User account management
-- Security alerts and incident response
-- Help desk ticket management
-- Platform-wide analytics
-
-## Technology Stack
-
-- **Frontend**: React 18 with React Router
-- **Styling**: Custom CSS with responsive design
-- **Build Tool**: Vite
-- **Currency**: Ugandan Shillings (UGX)
-- **Images**: Local assets from project images folder
-
-## Getting Started
-
-### Prerequisites
-- Node.js (v16 or higher)
-- npm or yarn
-
-### Installation
-
-1. Navigate to the frontend directory:
-   ```bash
-   cd d:\Downloads\unikart\frontend
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
-
-4. Open your browser and visit: `http://localhost:5174`
-
-### Demo Accounts
-
-Use these credentials to explore different user roles:
-
-#### Student Account
-- **Email**: student@campus.edu
-- **Password**: student123
-- **Access**: Shopping, cart, checkout, order history
-
-#### Vendor Account
-- **Email**: vendor@campus.edu
-- **Password**: vendor123
-- **Access**: Product management, stock updates, order fulfillment
-
-#### Dean Account
-- **Email**: dean@campus.edu
-- **Password**: dean123
-- **Access**: Performance reports, analytics, student insights
-
-#### Admin Account
-- **Email**: admin@campus.edu
-- **Password**: admin123
-- **Access**: System monitoring, user management, security, help desk
-
-## Project Structure
-
-```
-frontend/
-├── src/
-│   ├── components/          # Reusable UI components
-│   ├── data/
-│   │   └── products.js      # Product catalog data
-│   ├── pages/               # Page components
-│   │   ├── Home.jsx         # Landing page
-│   │   ├── Shop.jsx         # Product catalog
-│   │   ├── Cart.jsx         # Shopping cart
-│   │   ├── Checkout.jsx     # Order checkout
-│   │   ├── Login.jsx        # User authentication
-│   │   ├── StudentDashboard.jsx    # Student dashboard
-│   │   ├── VendorDashboard.jsx     # Vendor dashboard
-│   │   ├── DeanDashboard.jsx       # Dean dashboard
-│   │   └── AdminDashboard.jsx      # Admin dashboard
-│   ├── App.jsx             # Main application component
-│   ├── App.css             # Application styles
-│   └── main.jsx            # Application entry point
-├── public/
-│   └── project images/     # Product images
-└── package.json
+```text
+https://d2x0gmu4z9nknt.cloudfront.net
 ```
 
-## Key Features Implemented
+## Stack
 
-### Authentication System
-- Role-based login system
-- Session persistence with localStorage
-- Automatic dashboard routing based on user type
+- React 18
+- Vite
+- TypeScript
+- React Router with `HashRouter`
+- Axios
+- `react-oidc-context`
+- Amazon Cognito Hosted UI
 
-### Product Management
-- Categorized product listings
-- Local image assets integration
-- Real UGX pricing for Ugandan market
-- Food items added for campus cafeteria needs
+## Important files
 
-### Responsive Design
-- Mobile-first approach
-- Adaptive layouts for all screen sizes
-- Touch-friendly interface elements
+```text
+src/main.tsx             App entry point and AuthProvider setup
+src/App.tsx              Routes, cart state, user display, auth checks
+src/auth/oidcConfig.ts   Cognito OIDC settings
+src/api/client.ts        API client and token attachment
+src/pages/AuthPage.tsx   Login/register UI
+src/pages/MarketplacePage.tsx
+src/pages/CartPage.tsx
+src/pages/SellItemPage.tsx
+src/components/Navigation.tsx
+src/App.css              Main responsive styles
+```
 
-### Dashboard Customization
-- **Students**: Order tracking, quick shopping access
-- **Vendors**: Inventory control, fulfillment management
-- **Deans**: Performance analytics, student welfare insights
-- **Admins**: System monitoring, security management
+## Cognito/OIDC settings
 
-## Currency & Pricing
+```text
+Client ID: 4g28rbg9v44rq8edq8bhac1417
+Authority: https://cognito-idp.eu-north-1.amazonaws.com/eu-north-1_EqaJ4dK38
+Hosted UI domain: https://eu-north-1eqaj4dk38.auth.eu-north-1.amazoncognito.com
+Redirect URI: https://d2x0gmu4z9nknt.cloudfront.net
+Post logout redirect URI: https://d2x0gmu4z9nknt.cloudfront.net
+Scopes: email openid phone
+Response type: code
+```
 
-All prices are in Ugandan Shillings (UGX) with realistic pricing:
-- Food items: 15,000 - 45,000 UGX
-- Fashion: 35,000 - 285,000 UGX
-- Electronics: 185,000 - 1,250,000 UGX
-- Accessories: 19,000 - 95,000 UGX
+Direct Cognito login test:
 
-## Future Enhancements
+```text
+https://eu-north-1eqaj4dk38.auth.eu-north-1.amazoncognito.com/oauth2/authorize?client_id=4g28rbg9v44rq8edq8bhac1417&response_type=code&scope=email+openid+phone&redirect_uri=https%3A%2F%2Fd2x0gmu4z9nknt.cloudfront.net
+```
 
-- Integration with existing PHP backend API
-- Real-time notifications
-- Payment gateway integration
-- Advanced analytics and reporting
-- Mobile app development
-- Multi-language support
+## API integration
 
-## Contributing
+The frontend calls:
 
-This is a demonstration project for campus e-commerce solutions. For production deployment, consider:
+```text
+https://mypg9zg1zi.execute-api.eu-north-1.amazonaws.com
+```
 
-- Backend API integration
-- Database connectivity
-- Payment processing
-- User authentication security
-- Image optimization
-- Performance monitoring
+Authenticated requests attach:
 
----
+```text
+Authorization: Bearer <cognito_id_token>
+```
 
-Built for modern campus shopping experiences with React and responsive design.
+## Routes
+
+Because the app uses `HashRouter`, deployed routes look like:
+
+```text
+https://d2x0gmu4z9nknt.cloudfront.net/#/
+https://d2x0gmu4z9nknt.cloudfront.net/#/login
+https://d2x0gmu4z9nknt.cloudfront.net/#/register
+https://d2x0gmu4z9nknt.cloudfront.net/#/cart
+https://d2x0gmu4z9nknt.cloudfront.net/#/sell
+```
+
+## Local development
+
+```bash
+npm install
+npm run dev
+```
+
+## Production build
+
+```bash
+npm run build
+```
+
+Output:
+
+```text
+dist/
+```
+
+## S3/CloudFront redeploy
+
+1. Build with `npm run build`.
+2. Upload the contents inside `dist` to the S3 bucket root.
+3. Confirm S3 root contains `index.html` and `assets/`.
+4. Invalidate CloudFront with `/*`.
+5. Test https://d2x0gmu4z9nknt.cloudfront.net.
+
+## Current behavior
+
+- Login/register redirects through Cognito Hosted UI.
+- Navigation displays the signed-in user.
+- Add-to-cart requires login/register.
+- Marketplace falls back to local sample items if the API returns no items.
+- Mobile layout is optimized for smartphone screens.

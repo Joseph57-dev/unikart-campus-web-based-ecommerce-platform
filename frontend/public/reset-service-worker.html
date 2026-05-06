@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reset Unikart Cache</title>
+  </head>
+  <body style="font-family: system-ui, sans-serif; padding: 2rem;">
+    <h1>Resetting Unikart local cache...</h1>
+    <pre id="log"></pre>
+    <script>
+      const log = document.getElementById("log");
+      function write(message) {
+        log.textContent += message + "\n";
+      }
+
+      async function reset() {
+        if ("serviceWorker" in navigator) {
+          const registrations = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(registrations.map((registration) => registration.unregister()));
+          write(`Unregistered ${registrations.length} service worker(s).`);
+        }
+
+        if ("caches" in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map((key) => caches.delete(key)));
+          write(`Deleted ${keys.length} cache(s).`);
+        }
+
+        write("Done. Redirecting to Unikart...");
+        window.setTimeout(() => window.location.replace("/"), 800);
+      }
+
+      reset().catch((error) => {
+        write(error instanceof Error ? error.message : String(error));
+      });
+    </script>
+  </body>
+</html>

@@ -1,4 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect width="32" height="32" fill="#4F46E5" rx="4"/>
-  <text x="16" y="20" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="white">U</text>
+  <rect width="32" height="32" fill="#3498db" rx="4"/>
+  <circle cx="16" cy="12" r="6" fill="white"/>
+  <rect x="10" y="18" width="12" height="8" fill="white" rx="2"/>
+  <circle cx="13" cy="22" r="1.5" fill="#3498db"/>
+  <circle cx="16" cy="22" r="1.5" fill="#3498db"/>
+  <circle cx="19" cy="22" r="1.5" fill="#3498db"/>
+  <text x="16" y="30" font-family="Arial, sans-serif" font-size="6" font-weight="bold" text-anchor="middle" fill="white">U</text>
 </svg>

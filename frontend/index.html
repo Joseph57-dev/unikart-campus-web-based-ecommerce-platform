@@ -5,10 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Unikart Campus Online Shopping Store</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="alternate icon" href="./favicon.ico" />
+    <link rel="icon" href="./favicon.ico" />
+    <link rel="alternate icon" href="./favicon.svg" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="./src/main.jsx"></script>
+    <script>
+      if (
+        location.hostname === "localhost" ||
+        location.hostname === "127.0.0.1"
+      ) {
+        if ("serviceWorker" in navigator) {
+          navigator.serviceWorker.getRegistrations().then((registrations) => {
+            registrations.forEach((registration) => registration.unregister());
+          });
+        }
+        if ("caches" in window) {
+          caches.keys().then((keys) => {
+            keys.forEach((key) => caches.delete(key));
+          });
+        }
+      }
+    </script>
+    <div id="root">
+      <main style="font-family: system-ui, sans-serif; padding: 2rem; color: #172033;">
+        <h1>Loading Unikart...</h1>
+        <p>If this message stays visible, the JavaScript bundle did not run.</p>
+      </main>
+    </div>
+    <script type="module" src="./src/main.tsx"></script>
   </body>
 </html>

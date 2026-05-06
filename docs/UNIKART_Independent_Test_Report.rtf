@@ -1,0 +1,134 @@
+{\rtf1\ansi\deff0
+{\fonttbl{\f0 Calibri;}}
+\fs28\b UNIKART Independent Test Report (Outsider Feedback) \endash\~System So Far vs Requirements\b0\par
+\fs22\par
+\b Project:\b0\~UNIKART \endash\~MUST Campus E\endash Commerce Platform\par
+\b Client/Owner:\b0\~Dean of Students (MUST)\par
+\b Test Type:\b0\~Independent System Evaluation (External Tester Perspective)\par
+\b Report Version:\b0\~v1.0 (Draft)\par
+\b Date:\b0\~28 Apr 2026\par
+\par
+\b 1. Purpose of This Report\b0\par
+1.1 This report provides an outsider\'92s testing feedback on UNIKART \ldblquote as currently implemented so far,\rdblquote\~evaluating how it performs against the stated architecture and requirements context provided (field investigation + architecture decisions + NFR mappings).\par
+1.2 The report highlights what is working well, what is not working/incomplete/risky, and practical solutions (suggestions only; no code changes implied here).\par
+\par
+\b 2. Test Overview\b0\par
+2.1 \b System Under Test (SUT) Summary\b0\par
+\tab \bullet\~Frontend: React.js (mobile-first browser UI)\par
+\tab \bullet\~Backend: Node.js + Express REST API (JWT auth)\par
+\tab \bullet\~Database: PostgreSQL (transactional system)\par
+\tab \bullet\~Integrations: MTN MoMo Uganda, Airtel Money, Africa\'92s Talking SMS Gateway (as designed)\par
+\par
+2.2 \b Requirements/Architecture Reference Used\b0\par
+\tab \bullet\~MUST field investigation context (Town + Kihumuro campuses, student welfare oversight)\par
+\tab \bullet\~Layered architecture (5 layers) with MVC in Application Layer\par
+\tab \bullet\~Quality goals mapped from architecture: Performance, Security, Availability, Maintainability, Data privacy\par
+\par
+2.3 \b Test Approach (External Tester Style)\b0\par
+\tab \bullet\~Black-box functional walkthroughs (student journey + admin governance checks)\par
+\tab \bullet\~Architecture consistency review (does behavior match layered/MVC claims?)\par
+\tab \bullet\~Risk-based non-functional review (performance/security/availability readiness)\par
+\par
+\b 3. Requirements Coverage Summary (High-Level)\b0\par
+3.1 \b Functional Areas Reviewed\b0\par
+\tab 1) Authentication & user roles\par
+\tab 2) Product browsing and catalog visibility\par
+\tab 3) Cart and order placement lifecycle\par
+\tab 4) Payment initiation and confirmation (MTN/Airtel)\par
+\tab 5) Delivery fees and delivery tracking\par
+\tab 6) SMS notifications\par
+\tab 7) Admin/vendor governance\par
+\tab 8) Reporting exports (PDF/CSV)\par
+\par
+3.2 \b Non-Functional Areas Reviewed\b0\par
+\tab 1) Performance readiness (catalog load and concurrency readiness)\par
+\tab 2) Security controls (JWT/RBAC/password handling/TLS readiness)\par
+\tab 3) Availability & recovery readiness (PM2 restart, DB backup strategy)\par
+\tab 4) Maintainability & testability (layer separation, modular boundaries)\par
+\tab 5) Data privacy alignment (least-privilege access, minimal vendor exposure)\par
+\par
+\b 4. Findings: What\'92s Working Well (Strengths)\b0\par
+4.1 \b Architecture-to-Requirements Alignment (Strong)\b0\par
+The chosen Layered Architecture + MVC is a strong fit for an institutional, campus-supervised marketplace. Module decomposition enables structured test coverage and governance.\par
+\par
+4.2 \b TPS Suitability (Good Direction)\b0\par
+The system framing as a Transaction Processing System is correct for order/payment/delivery atomicity and audit needs.\par
+\par
+4.3 \b Security Design Intent (Well-Specified)\b0\par
+JWT + bcrypt + RBAC + TLS and server-side secrets storage are appropriate for UNIKART.\par
+\par
+4.4 \b Institutional Governance Concept (Very Good)\b0\par
+Dean of Students oversight and vendor approvals are strong welfare safeguards and improve trust.\par
+\par
+\b 5. Findings: Issues, Criticism, and Gaps (with Solutions)\b0\par
+5.1 \b Vendor Approval Flow Must Be Enforced End-to-End\b0\par
+\tab \bullet\~Risk: approval enforced only in UI can be bypassed by direct API calls.\par
+\tab \bullet\~Impact: violates governance and student protection objectives.\par
+\tab \bullet\~Solution: enforce server-side approval checks + add approval audit trail (who/when/why).\par
+\par
+5.2 \b Delivery Zone Fees Need Testable, Configurable Rules\b0\par
+\tab \bullet\~Risk: inconsistent or hardcoded fee application leads to disputes.\par
+\tab \bullet\~Solution: centralize fee config + test totals across cart/checkout/order persistence.\par
+\par
+5.3 \b Payment Timeout (15 minutes) Must Be Verified\b0\par
+\tab \bullet\~Risk: pending payments may never resolve without expiry enforcement.\par
+\tab \bullet\~Solution: persist initiation time + enforce expiry via background job or request-time validation; add callback idempotency.\par
+\par
+\b 6. Non-Functional Readiness Issues\b0\par
+6.1 \b Performance Targets Are Unproven\b0\par
+\tab \bullet\~Risk: 3-second catalog load + 500 concurrent users not validated.\par
+\tab \bullet\~Solution: Lighthouse mobile + real phone tests on mobile data; add caching; optimize images.\par
+\par
+6.2 \b Availability Targets Need Recovery Drills\b0\par
+\tab \bullet\~Risk: planned PM2/backups not verified.\par
+\tab \bullet\~Solution: run crash recovery drill and DB backup/restore drill; document procedures.\par
+\par
+\b 7. Security and Privacy Weakness Risks\b0\par
+7.1 \b JWT & RBAC Must Be Verified on Every Protected Endpoint\b0\par
+\tab \bullet\~Expected behavior: no token \u8594\~401; wrong role \u8594\~403; expired token \u8594\~401; safe errors.\par
+\par
+7.2 \b Data Minimization Must Be Enforced for Vendor Views\b0\par
+\tab \bullet\~Risk: over-sharing student data violates privacy principles and legal compliance.\par
+\tab \bullet\~Solution: role-based response shaping + tests confirming restricted fields are not returned.\par
+\par
+\b 8. Integration Readiness Risks\b0\par
+8.1 \b Payment Callback Complexity\b0\par
+\tab \bullet\~Risk: delayed/duplicated callbacks can cause double-processing.\par
+\tab \bullet\~Solution: idempotency keys, store callback payloads, basic reconciliation views/tools.\par
+\par
+8.2 \b SMS Coupling Can Slow Transactions\b0\par
+\tab \bullet\~Risk: inline SMS calls can delay checkout.\par
+\tab \bullet\~Solution: queue/background job + retries + notification logs.\par
+\par
+\b 9. Recommendations (Prioritized Action Plan)\b0\par
+9.1 \b High Priority\b0\par
+\tab 1) Enforce RBAC + vendor approval server-side across endpoints.\par
+\tab 2) Validate payment timeout + callback idempotency and reconciliation.\par
+\tab 3) Confirm data minimization for vendor views.\par
+\tab 4) Measure mobile performance (catalog load) and basic API latency under load.\par
+\par
+9.2 \b Medium Priority\b0\par
+\tab 1) Decouple SMS sending (queue/background worker).\par
+\tab 2) Add caching for catalog queries.\par
+\tab 3) Improve auditing for admin approvals and payment events.\par
+\par
+9.3 \b Lower Priority\b0\par
+\tab 1) Introduce API versioning (/api/v1).\par
+\tab 2) Consider Redis caching as adoption grows.\par
+\tab 3) Expand automated tests in CI/CD.\par
+\par
+\b 10. Conclusion (Outsider Verdict)\b0\par
+10.1 UNIKART has a strong foundation and the architecture is appropriate for MUST\'92s welfare objective.\par
+10.2 The key gaps before campus pilot are payment correctness, security enforcement, performance validation, and governance enforcement.\par
+10.3 With these verified, UNIKART is well-positioned for a controlled pilot at MUST.\par
+\par
+\b Appendix A: Core Scenarios Reviewed\b0\par
+A1 Login/session establishment\par
+A2 Browse products\par
+A3 Cart \u8594\~checkout \u8594\~place order\par
+A4 Payment success\par
+A5 Payment timeout\par
+A6 Delivery lifecycle\par
+A7 Vendor approval\par
+A8 Reporting export\par
+}
